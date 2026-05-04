@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter } from "react-router-dom";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -7,11 +7,14 @@ import SymptomChecker from "./pages/SymptomChecker";
 import AppointmentBooking from "./pages/AppointmentBooking";
 import MedicalHistory from "./pages/MedicalHistory";
 
-// 1. Import your existing doctor pages
+// Doctor pages
 import DoctorDashboard from "./pages/DoctorDashboard";
 import DoctorAppointments from "./pages/DoctorAppointments";
 import DoctorPrescriptions from "./pages/DoctorPrescriptions";
-import DoctorPatients from "./pages/Doctorpatients"; // Note the casing based on your screenshot
+import DoctorPatients from "./pages/Doctorpatients"; 
+
+// Admin/Verification pages
+import DoctorVerification from "./pages/DoctorVerification";
 
 export const router = createBrowserRouter([
   { path: "/", Component: Landing },
@@ -22,9 +25,12 @@ export const router = createBrowserRouter([
   { path: "/patient/appointments", Component: AppointmentBooking },
   { path: "/patient/medical-history", Component: MedicalHistory },
   
-  // 2. Add the doctor routes correctly
+  // Doctor routes
   { path: "/doctor/dashboard", Component: DoctorDashboard },
   { path: "/doctor/appointments", Component: DoctorAppointments },
   { path: "/doctor/prescriptions", Component: DoctorPrescriptions },
   { path: "/doctor/patients", Component: DoctorPatients },
+
+  // Admin routes
+  { path: "/admin/verify-doctors", Component: DoctorVerification },
 ]);
